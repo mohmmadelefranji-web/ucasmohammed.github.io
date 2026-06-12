@@ -1,0 +1,1368 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>البوابة التفاعلية لمشروع الحاسوب ICDL - UCAS</title>
+    <!-- Google Fonts for Beautiful Arabic Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Tajawal', 'sans-serif'],
+                    },
+                    animation: {
+                        'fadeIn': 'fadeIn 0.35s ease-out forwards',
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0', transform: 'translateY(8px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Scrollbar Styles for Sleek Modern Look */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0f172a; /* slate-900 */
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #334155; /* slate-700 */
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #4f46e5; /* indigo-600 */
+        }
+        
+        /* Custom Hide/Show Utility for tabs */
+        .tab-panel {
+            display: none;
+        }
+        .tab-panel.active {
+            display: block;
+            animation: fadeIn 0.4s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-slate-900 text-slate-100 flex flex-col font-sans selection:bg-indigo-500 selection:text-white">
+
+    <!-- HEADER BAR -->
+    <header class="sticky top-0 z-50 bg-slate-900/90 backdrop-blur-md border-b border-slate-800 px-4 py-3 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+            <!-- Sidebar Toggle Button (Mobile/Tablet) -->
+            <button 
+                onclick="toggleSidebar()"
+                class="p-2 hover:bg-slate-800 rounded-lg text-slate-400 hover:text-white transition-colors"
+                title="تبديل القائمة الجانبية"
+            >
+                <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                </svg>
+            </button>
+            
+            <div class="flex items-center gap-2">
+                <span class="p-2 bg-gradient-to-tr from-indigo-500 to-purple-500 rounded-xl text-white shadow-lg shadow-indigo-500/20">
+                    <svg class="w-5 h-5 text-amber-400 animate-bounce" fill="currentColor" viewBox="0 0 20 20">
+                        <path d="M11 3a1 1 0 10-2 0v1a1 1 0 102 0V3zM15.657 5.757a1 1 0 00-1.414-1.414l-.707.707a1 1 0 001.414 1.414l.707-.707zM18 10a1 1 0 100-2h-1a1 1 0 100 2h1zM5.05 6.464a1 1 0 10-1.414-1.414l-.707.707a1 1 0 001.414 1.414l.707-.707zM5 10a1 1 0 100-2H4a1 1 0 100 2h1zM8 16v-1a1 1 0 10-2 0v1a1 1 0 102 0zM12 14a3 3 0 11-6 0 3 3 0 016 0z" />
+                    </svg>
+                </span>
+                <div>
+                    <h1 class="text-sm font-bold bg-gradient-to-r from-white to-slate-400 bg-clip-text text-transparent">البوابة التفاعلية لمشروع الحاسوب UCAS - ICDL</h1>
+                    <p class="text-xs text-indigo-400 font-medium">الكلية الجامعية للعلوم التطبيقية</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Progress Indicator in Header -->
+        <div class="hidden md:flex items-center gap-3 bg-slate-800/50 px-4 py-1.5 rounded-full border border-slate-700/50">
+          <div class="text-xs text-slate-400">إنجاز المهام الاسترشادية:</div>
+          <div class="w-32 bg-slate-700 h-2 rounded-full overflow-hidden">
+              <div id="header-progress-bar" class="h-full bg-rose-500 transition-all duration-500 w-0"></div>
+          </div>
+          <div id="header-progress-text" class="text-xs font-bold text-slate-200">0%</div>
+        </div>
+
+        <!-- Sleek Global Glowing Progress Bar at the absolute bottom of the sticky Header (visible on mobile + desktop) -->
+        <div class="absolute bottom-0 left-0 right-0 w-full bg-slate-800/40 h-[3px] overflow-hidden">
+            <div id="global-progress-bar" class="h-full bg-rose-500 transition-all duration-500 w-0 shadow-[0_0_8px_rgba(244,63,94,0.5)]"></div>
+        </div>
+    </header>
+
+    <div class="flex flex-1 relative overflow-hidden">
+        
+        <!-- SIDEBAR NAVIGATION -->
+        <aside id="sidebar-menu" class="w-80 translate-x-0 fixed lg:static right-0 top-[60px] bottom-0 z-40 bg-slate-950 border-l border-slate-800/85 transition-all duration-300 flex flex-col justify-between overflow-y-auto lg:overflow-visible">
+            <div class="p-4 space-y-2">
+                <div class="px-3 py-2 text-xs font-semibold text-slate-500 tracking-wider">مراحل الإبحار والتعلم</div>
+
+                <nav class="space-y-1">
+                    <button onclick="switchTab('home')" id="nav-home" class="sidebar-btn w-full flex items-center gap-3 px-3 py-3 rounded-xl text-right transition-all duration-200 group bg-gradient-to-l from-indigo-600/20 to-purple-600/10 border-r-4 border-indigo-500 text-white font-medium shadow-md">
+                        <span class="text-indigo-400 transition-transform duration-200 group-hover:scale-110">
+                            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" /></svg>
+                        </span>
+                        <span class="text-sm">الرئيسية والترحيب</span>
+                    </button>
+
+                    <button onclick="switchTab('groups')" id="nav-groups" class="sidebar-btn w-full flex items-center gap-3 px-3 py-3 rounded-xl text-right transition-all duration-200 group text-slate-400 hover:bg-slate-900 hover:text-slate-200">
+                        <span class="text-slate-500 transition-transform duration-200 group-hover:scale-110">
+                            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" /></svg>
+                        </span>
+                        <span class="text-sm">المجموعات والاجتماعات</span>
+                    </button>
+
+                    <button onclick="switchTab('idea')" id="nav-idea" class="sidebar-btn w-full flex items-center gap-3 px-3 py-3 rounded-xl text-right transition-all duration-200 group text-slate-400 hover:bg-slate-900 hover:text-slate-200">
+                        <span class="text-slate-500 transition-transform duration-200 group-hover:scale-110">
+                            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" /></svg>
+                        </span>
+                        <span class="text-sm">فكرة وفضاءات المشروع</span>
+                    </button>
+
+                    <button onclick="switchTab('software')" id="nav-software" class="sidebar-btn w-full flex items-center gap-3 px-3 py-3 rounded-xl text-right transition-all duration-200 group text-slate-400 hover:bg-slate-900 hover:text-slate-200">
+                        <span class="text-slate-500 transition-transform duration-200 group-hover:scale-110">
+                            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" /></svg>
+                        </span>
+                        <span class="text-sm">البرمجيات والتطبيقات</span>
+                    </button>
+
+                    <button onclick="switchTab('ai')" id="nav-ai" class="sidebar-btn w-full flex items-center gap-3 px-3 py-3 rounded-xl text-right transition-all duration-200 group text-slate-400 hover:bg-slate-900 hover:text-slate-200">
+                        <span class="text-slate-500 transition-transform duration-200 group-hover:scale-110">
+                            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z" /></svg>
+                        </span>
+                        <span class="text-sm">الذكاء الاصطناعي والأخلاقيات</span>
+                    </button>
+
+                    <button onclick="switchTab('evaluation')" id="nav-evaluation" class="sidebar-btn w-full flex items-center gap-3 px-3 py-3 rounded-xl text-right transition-all duration-200 group text-slate-400 hover:bg-slate-900 hover:text-slate-200">
+                        <span class="text-slate-500 transition-transform duration-200 group-hover:scale-110">
+                            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" /></svg>
+                        </span>
+                        <span class="text-sm">آليات تقييم الطالب ومناقشته</span>
+                    </button>
+
+                    <button onclick="switchTab('submission')" id="nav-submission" class="sidebar-btn w-full flex items-center gap-3 px-3 py-3 rounded-xl text-right transition-all duration-200 group text-slate-400 hover:bg-slate-900 hover:text-slate-200">
+                        <span class="text-slate-500 transition-transform duration-200 group-hover:scale-110">
+                            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
+                        </span>
+                        <span class="text-sm">شروط التسليم والخط الزمني</span>
+                    </button>
+                </nav>
+            </div>
+
+            <!-- Sidebar Instructor Tip Section -->
+            <div class="p-4 m-4 bg-gradient-to-br from-indigo-950/40 via-slate-900 to-slate-950 rounded-2xl border border-indigo-900/30">
+                <div class="flex items-center gap-2 mb-2">
+                    <span class="text-indigo-400 text-lg">🎓</span>
+                    <span class="text-xs font-bold text-indigo-300">مدرس المساق:</span>
+                </div>
+                <p class="text-[11px] text-slate-400 leading-relaxed">
+                    مرحباً بك يا أستاذ <strong>م. محمد حاتم الإفرنجي</strong>. نثق أن طلابك سيخوضون تجربة تعليمية فريدة في الكلية الجامعية UCAS عبر هذه الأدوات التفاعلية المتميزة.
+                </p>
+            </div>
+        </aside>
+
+        <!-- MAIN DISPLAY AREA -->
+        <main class="flex-1 bg-slate-900 overflow-y-auto p-4 md:p-8">
+            <div class="max-w-5xl mx-auto space-y-8">
+
+                <!-- TOAST NOTIFICATION CONTAINER (Alternative to alert()) -->
+                <div id="toast-container" class="fixed bottom-5 left-5 z-50 flex flex-col gap-2 max-w-sm w-full"></div>
+
+                <!-- LIVE COUNTDOWN HEADER BAR -->
+                <div class="bg-gradient-to-r from-purple-900/40 via-indigo-900/40 to-slate-900 border border-indigo-500/20 rounded-2xl p-4 flex flex-col md:flex-row items-center justify-between gap-4">
+                    <div class="flex items-center gap-3 text-center md:text-right">
+                        <div class="bg-indigo-500/20 p-2.5 rounded-xl text-indigo-400">
+                            <svg class="w-6 h-6 animate-pulse-slow" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                            </svg>
+                        </div>
+                        <div>
+                            <h4 class="text-sm font-bold text-slate-200">العد التنازلي لموعد التسليم النهائي للمشروع</h4>
+                            <p class="text-xs text-indigo-300 font-medium">الخميس من الأسبوع الرابع عشر للفصل الثاني: 23/07/2026</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Countdown Elements -->
+                    <div class="flex gap-2 text-center" dir="ltr">
+                        <div class="bg-slate-950/80 px-3 py-2 rounded-xl min-w-[55px] border border-slate-800">
+                            <span id="countdown-days" class="block text-lg font-extrabold text-white bg-gradient-to-b from-indigo-200 to-indigo-400 bg-clip-text text-transparent">00</span>
+                            <span class="text-[9px] text-slate-500 uppercase font-semibold">يوم</span>
+                        </div>
+                        <div class="bg-slate-950/80 px-3 py-2 rounded-xl min-w-[55px] border border-slate-800">
+                            <span id="countdown-hours" class="block text-lg font-extrabold text-white bg-gradient-to-b from-indigo-200 to-indigo-400 bg-clip-text text-transparent">00</span>
+                            <span class="text-[9px] text-slate-500 uppercase font-semibold">ساعة</span>
+                        </div>
+                        <div class="bg-slate-950/80 px-3 py-2 rounded-xl min-w-[55px] border border-slate-800">
+                            <span id="countdown-minutes" class="block text-lg font-extrabold text-white bg-gradient-to-b from-indigo-200 to-indigo-400 bg-clip-text text-transparent">00</span>
+                            <span class="text-[9px] text-slate-500 uppercase font-semibold">دقيقة</span>
+                        </div>
+                        <div class="bg-slate-950/80 px-3 py-2 rounded-xl min-w-[55px] border border-slate-800">
+                            <span id="countdown-seconds" class="block text-lg font-extrabold text-white bg-gradient-to-b from-indigo-200 to-indigo-400 bg-clip-text text-transparent">00</span>
+                            <span class="text-[9px] text-slate-500 uppercase font-semibold">ثانية</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 1. HOME TAB PANEL -->
+                <section id="tab-home" class="tab-panel active space-y-8">
+                    <!-- Hero Showcase Section -->
+                    <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-indigo-950 via-slate-950 to-slate-900 border border-indigo-500/15 p-8 md:p-12 shadow-2xl">
+                        <div class="absolute top-0 right-0 w-96 h-96 bg-purple-500/10 rounded-full blur-3xl -mr-20 -mt-20"></div>
+                        <div class="absolute bottom-0 left-0 w-80 h-80 bg-indigo-500/10 rounded-full blur-3xl -ml-20 -mb-20"></div>
+                        
+                        <div class="relative space-y-6 text-center max-w-3xl mx-auto">
+                            <!-- College Badge -->
+                            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-indigo-500/10 border border-indigo-500/30 text-indigo-300 text-xs font-bold tracking-wide">
+                                <span>🏫</span>
+                                <span>الكلية الجامعية للعلوم التطبيقية - UCAS</span>
+                            </div>
+                            
+                            <h1 class="text-3xl md:text-5xl font-extrabold leading-tight">
+                                المشروع العملي المتكامل لمساق <br />
+                                <span class="bg-gradient-to-r from-indigo-400 via-purple-400 to-pink-400 bg-clip-text text-transparent">
+                                    مقدمة في استخدام الحاسوب ICDL
+                                </span>
+                            </h1>
+
+                            <!-- Instructor and College Subtitle Info -->
+                            <div class="flex flex-col sm:flex-row justify-center items-center gap-3 pt-2">
+                                <div class="bg-slate-900/95 border border-slate-800/80 px-4 py-2 rounded-xl text-xs text-slate-300 shadow-md">
+                                    <span class="text-indigo-400 font-extrabold">مدرس المساق:</span> م. محمد حاتم الإفرنجي
+                                </div>
+                                <div class="bg-indigo-950/65 border border-indigo-900/50 px-4 py-2 rounded-xl text-xs text-indigo-300 shadow-md">
+                                    <span class="font-bold">المؤسسة التعليمية:</span> الكلية الجامعية للعلوم التطبيقية UCAS
+                                </div>
+                            </div>
+
+                            <p class="text-base text-slate-300 leading-relaxed max-w-2xl mx-auto">
+                                بوابة الشرح التفاعلية لبيان محاور وتطبيقات المشروع المشترك. يُعد هذا المشروع خطوتك العملية لتطبيق المهارات التقنية، واستخدام أدوات التشارك السحابية، وابتكار حلول حقيقية لقضايا مجتمعية ومواكبة مهارات العمل الجماعي الحديثة.
+                            </p>
+
+                            <div class="flex flex-wrap justify-center gap-4 pt-4">
+                                <div class="bg-slate-900/80 border border-slate-800 px-5 py-3 rounded-2xl flex items-center gap-3">
+                                    <span class="text-2xl">🎯</span>
+                                    <div class="text-right">
+                                        <span class="block text-xs text-slate-500">تقييم المشروع</span>
+                                        <span class="text-sm font-bold text-amber-400">من 10 إلى 20 درجة</span>
+                                    </div>
+                                </div>
+
+                                <div class="bg-slate-900/80 border border-slate-800 px-5 py-3 rounded-2xl flex items-center gap-3">
+                                    <span class="text-2xl">📆</span>
+                                    <div class="text-right">
+                                        <span class="block text-xs text-slate-500">بداية التقييم</span>
+                                        <span class="text-sm font-bold text-slate-200">الأسبوع الـ 14</span>
+                                    </div>
+                                </div>
+
+                                <div class="bg-slate-900/80 border border-slate-800 px-5 py-3 rounded-2xl flex items-center gap-3">
+                                    <span class="text-2xl">🏆</span>
+                                    <div class="text-right">
+                                        <span class="block text-xs text-slate-500">التميز والتقدير</span>
+                                        <span class="text-sm font-bold text-emerald-400">المعرض الافتراضي & الوجاهي</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Key Pillars Grid -->
+                    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <div class="bg-slate-950/60 border border-slate-800/80 rounded-2xl p-6 hover:border-indigo-500/30 transition-all duration-300">
+                            <div class="w-10 h-10 bg-indigo-500/10 rounded-xl flex items-center justify-center text-indigo-400 mb-4 font-bold text-lg">01</div>
+                            <h3 class="text-lg font-bold text-slate-200 mb-2">العمل التعاوني</h3>
+                            <p class="text-xs text-slate-400 leading-relaxed">
+                                تتألف المجموعة من 3 أو 5 طلاب، مع قائد مسؤول لتنسيق المهام وتوزيع المسؤوليات وتوثيق العمل التعاوني بتقرير شامل.
+                            </p>
+                        </div>
+
+                        <div class="bg-slate-950/60 border border-slate-800/80 rounded-2xl p-6 hover:border-purple-500/30 transition-all duration-300">
+                            <div class="w-10 h-10 bg-purple-500/10 rounded-xl flex items-center justify-center text-purple-400 mb-4 font-bold text-lg">02</div>
+                            <h3 class="text-lg font-bold text-slate-200 mb-2">التطبيقات العملية</h3>
+                            <p class="text-xs text-slate-400 leading-relaxed">
+                                دمج حقيقي لمهارات برامج المعالجة السحابية والمحلية (Google Docs, Word, Slides, Sheets, Forms) كفريق واحد وبشكل مشترك.
+                            </p>
+                        </div>
+
+                        <div class="bg-slate-950/60 border border-slate-800/80 rounded-2xl p-6 hover:border-pink-500/30 transition-all duration-300 md:col-span-2 lg:col-span-1">
+                            <div class="w-10 h-10 bg-pink-500/10 rounded-xl flex items-center justify-center text-pink-400 mb-4 font-bold text-lg">03</div>
+                            <h3 class="text-lg font-bold text-slate-200 mb-2">أخلاقيات الـ AI</h3>
+                            <p class="text-xs text-slate-400 leading-relaxed">
+                                استخدام أدوات الذكاء الاصطناعي بشكل أخلاقي ومسؤول في التخطيط وتوليد الأفكار، مع شرح تفصيلي لخطوات ومراحل تنفيذها بالتقرير.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Usage Guidance Box -->
+                    <div class="bg-slate-950/50 border border-slate-800 p-6 rounded-2xl space-y-4">
+                        <h3 class="text-lg font-bold text-slate-200 flex items-center gap-2">
+                            <span>💡</span> كيفية استخدام هذه البوابة التعليمية لطلابنا:
+                        </h3>
+                        <p class="text-xs text-slate-400 leading-relaxed">
+                            من خلال استخدام القائمة الجانبية، يمكنك التنقل لشرح كل مفهوم من مفاهيم المشروع على حدة. لقد قمنا بتجهيز أدوات تفاعلية في التبويبات اللاحقة لكي يقوم الطلاب بإدخال أسمائهم وتجربة تحديد الأدوار ومعرفة آليات تقييمهم ذاتياً وتجهيز خطة العمل!
+                        </p>
+                        <button 
+                            onclick="switchTab('groups')"
+                            class="inline-flex items-center gap-2 bg-indigo-600 hover:bg-indigo-500 text-white text-xs px-4 py-2.5 rounded-xl font-bold transition-all shadow-md shadow-indigo-650/20"
+                        >
+                            <span>ابدأ مع المجموعات والاجتماعات</span>
+                            <svg class="w-4 h-4 transform rotate-180" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                            </svg>
+                        </button>
+                    </div>
+                </section>
+
+                <!-- 2. GROUPS TAB PANEL -->
+                <section id="tab-groups" class="tab-panel space-y-8">
+                    <!-- Intro Header Card -->
+                    <div class="bg-slate-950/60 border border-slate-800 p-6 rounded-2xl space-y-2">
+                        <span class="text-xs font-bold text-indigo-400 uppercase tracking-widest">المرحلة الأولى</span>
+                        <h2 class="text-2xl font-bold text-slate-200">تشكيل المجموعات واللقاءات الافتراضية</h2>
+                        <p class="text-xs text-slate-400 leading-relaxed">
+                            العمل الجماعي هو ركيزة هذا المساق. يتم تقسيم الطلاب إلى مجموعات تعاونية محددة ويقومون بعقد وتوثيق اجتماعات رسمية لتخطيط وتوزيع العمل.
+                        </p>
+                    </div>
+
+                    <!-- Layout Requirements Grid -->
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <!-- Card 1: Structures -->
+                        <div class="bg-slate-950/50 border border-slate-850 p-6 rounded-2xl space-y-4">
+                            <div class="flex items-center gap-3">
+                                <div class="p-2.5 bg-indigo-500/10 rounded-xl text-indigo-400">
+                                    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" /></svg>
+                                </div>
+                                <h3 class="text-lg font-bold text-slate-200">هيكلية المجموعة الطلابية</h3>
+                            </div>
+                            <ul class="space-y-3 text-xs text-slate-300">
+                                <li class="flex items-start gap-2.5">
+                                    <span class="text-indigo-500 mt-1">✔</span>
+                                    <span><strong>عدد الأعضاء:</strong> يتراوح عدد الطلاب بالمجموعة بين <strong>3 أو 5 أعضاء</strong> بالتزام دقيق.</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <span class="text-indigo-500 mt-1">✔</span>
+                                    <span><strong>تعيين قائد:</strong> تعيين قائد مسبقاً يسهل التواصل مع م. محمد حاتم الإفرنجي، ويشرف على المزامنة وتوزيع المهام.</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <span class="text-indigo-500 mt-1">✔</span>
+                                    <span><strong>التقارير التعاونية:</strong> تلتزم المجموعة بإبراز التشارك الكلي عبر تقارير العمل المنجزة.</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <!-- Card 2: Meetings -->
+                        <div class="bg-slate-950/50 border border-slate-850 p-6 rounded-2xl space-y-4">
+                            <div class="flex items-center gap-3">
+                                <div class="p-2.5 bg-purple-500/10 rounded-xl text-purple-400">
+                                    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
+                                </div>
+                                <h3 class="text-lg font-bold text-slate-200">الاجتماعات الدورية الإلزامية</h3>
+                            </div>
+                            <ul class="space-y-3 text-xs text-slate-300">
+                                <li class="flex items-start gap-2.5">
+                                    <span class="text-purple-500 mt-1">✔</span>
+                                    <span><strong>الحد الأدنى:</strong> عقد ما لا يقل عن <strong>3 اجتماعات تفاعلية</strong> بين الأعضاء.</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <span class="text-purple-500 mt-1">✔</span>
+                                    <span><strong>المنصات المستخدمة:</strong> استخدام تطبيقي <strong>Google Meet</strong> أو <strong>Zoom</strong>.</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <span class="text-purple-500 mt-1">✔</span>
+                                    <span><strong>تسجيل اللقاء:</strong> تصوير وتسجيل فيديو مدته من <strong>1-3 دقائق</strong> لكل اجتماع لإثبات المشاركة الحية.</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <span class="text-purple-500 mt-1">✔</span>
+                                    <span><strong>اجتماع المدرس:</strong> يُفضل حضور م. محمد حاتم الإفرنجي لأحد اللقاءات لتوجيه الطلاب وتوجيههم.</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- INTERACTIVE WIDGET: Team Organizer / Role Assigner -->
+                    <div class="bg-slate-950 border border-indigo-500/20 rounded-2xl p-6 space-y-6">
+                        <div class="border-b border-slate-800 pb-4">
+                            <h3 class="text-lg font-bold text-slate-100 flex items-center gap-2">
+                                <span class="text-indigo-400">⚙</span> محاكي توزيع الأدوار التفاعلي للفريق
+                            </h3>
+                            <p class="text-xs text-slate-400">
+                                جرب إدخال أسماء مجموعتك وتوزيع الأدوار والمهمات المطلوبة في المشروع تلقائياً وبشكل احترافي ومسؤول!
+                            </p>
+                        </div>
+
+                        <!-- Selector -->
+                        <div class="flex items-center gap-4">
+                            <span class="text-xs font-bold text-slate-300">اختر عدد أعضاء فريقك:</span>
+                            <div class="flex bg-slate-900 rounded-xl p-1 border border-slate-800">
+                                <button 
+                                    id="btn-group-3"
+                                    onclick="changeGroupSize(3)"
+                                    class="px-4 py-1.5 rounded-lg text-xs font-bold transition-all text-slate-400 hover:text-white"
+                                >
+                                    3 طلاب
+                                </button>
+                                <button 
+                                    id="btn-group-5"
+                                    onclick="changeGroupSize(5)"
+                                    class="px-4 py-1.5 rounded-lg text-xs font-bold transition-all bg-indigo-600 text-white shadow-md"
+                                >
+                                    5 طلاب
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Input Fields Grid -->
+                        <div class="grid md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-semibold text-amber-400 mb-1.5">اسم قائد المجموعة (👑):</label>
+                                <input 
+                                    type="text" 
+                                    id="input-leader"
+                                    placeholder="أدخل اسم قائد الفريق..."
+                                    class="w-full bg-slate-900 border border-slate-800 text-xs text-slate-200 px-3 py-2.5 rounded-xl focus:outline-none focus:border-indigo-500 transition-colors"
+                                />
+                            </div>
+
+                            <div id="container-member-1">
+                                <label class="block text-xs font-semibold text-slate-400 mb-1.5">اسم عضو الفريق رقم 1:</label>
+                                <input type="text" id="input-member-1" placeholder="اسم الطالب 1..." class="w-full bg-slate-900 border border-slate-800 text-xs text-slate-300 px-3 py-2.5 rounded-xl focus:outline-none focus:border-indigo-500 transition-colors" />
+                            </div>
+                            <div id="container-member-2">
+                                <label class="block text-xs font-semibold text-slate-400 mb-1.5">اسم عضو الفريق رقم 2:</label>
+                                <input type="text" id="input-member-2" placeholder="اسم الطالب 2..." class="w-full bg-slate-900 border border-slate-800 text-xs text-slate-300 px-3 py-2.5 rounded-xl focus:outline-none focus:border-indigo-500 transition-colors" />
+                            </div>
+                            <div id="container-member-3">
+                                <label class="block text-xs font-semibold text-slate-400 mb-1.5">اسم عضو الفريق رقم 3:</label>
+                                <input type="text" id="input-member-3" placeholder="اسم الطالب 3..." class="w-full bg-slate-900 border border-slate-800 text-xs text-slate-300 px-3 py-2.5 rounded-xl focus:outline-none focus:border-indigo-500 transition-colors" />
+                            </div>
+                            <div id="container-member-4">
+                                <label class="block text-xs font-semibold text-slate-400 mb-1.5">اسم عضو الفريق رقم 4:</label>
+                                <input type="text" id="input-member-4" placeholder="اسم الطالب 4..." class="w-full bg-slate-900 border border-slate-800 text-xs text-slate-300 px-3 py-2.5 rounded-xl focus:outline-none focus:border-indigo-500 transition-colors" />
+                            </div>
+                        </div>
+
+                        <div class="pt-2">
+                            <button 
+                                onclick="assignTeamRoles()"
+                                class="w-full bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold py-3 px-4 rounded-xl transition-all shadow-lg shadow-indigo-650/10 hover:shadow-indigo-650/20"
+                            >
+                                🔮 وزّع أدوار وتخصصات مشروع الـ ICDL في ثوانٍ
+                            </button>
+                        </div>
+
+                        <!-- Role Assignment Results Panel -->
+                        <div id="assigned-roles-panel" class="hidden bg-slate-900/50 border border-indigo-500/20 rounded-xl p-5 space-y-4 animate-fadeIn">
+                            <h4 class="text-sm font-bold text-indigo-300 flex items-center gap-2">
+                                <span>🎯</span> تم التوزيع المسؤول والمقترح للمهام:
+                            </h4>
+                            <div id="assigned-roles-grid" class="grid md:grid-cols-2 gap-3">
+                                <!-- Generated Dynamically -->
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 3. PROJECT IDEA TAB PANEL -->
+                <section id="tab-idea" class="tab-panel space-y-8">
+                    <!-- Intro Card -->
+                    <div class="bg-slate-950/60 border border-slate-800 p-6 rounded-2xl space-y-2">
+                        <span class="text-xs font-bold text-indigo-400 uppercase tracking-widest">المرحلة الثانية</span>
+                        <h2 class="text-2xl font-bold text-slate-200">تحديد فكرة ومجالات المشروع</h2>
+                        <p class="text-xs text-slate-400 leading-relaxed">
+                            من خلال الاجتماع الأول للمجموعة، يقوم الطلاب بالعصف الذهني لتحديد عنوان وقضية المشروع. الشرط الأساسي هو التوجه نحو حل قضية واقعية وابتكار حلول علمية وتقنية لها.
+                        </p>
+                    </div>
+
+                    <!-- Guidance elements -->
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <!-- Card 1: Selection core -->
+                        <div class="bg-slate-950/50 border border-slate-850 p-6 rounded-2xl space-y-4">
+                            <h3 class="text-lg font-bold text-slate-200 flex items-center gap-2">
+                                <span>🎯</span> كيف تختار المجموعة فكرة متميزة؟
+                            </h3>
+                            <ul class="space-y-3.5 text-xs text-slate-300">
+                                <li class="flex gap-2">
+                                    <span class="text-indigo-400 font-extrabold">•</span>
+                                    <span><strong>حل مشكلة فعلية:</strong> يفضل أن يركز عنوان المشروع حول مشكلة واقعية ملموسة يعاني منها المجتمع حالياً.</span>
+                                </li>
+                                <li class="flex gap-2">
+                                    <span class="text-indigo-400 font-extrabold">•</span>
+                                    <span><strong>اقتراح حلول واقعية:</strong> يجب أن يعرض التقرير مقترحات قابلة للتطبيق العملي على أرض الواقع من خلال التكنولوجيا.</span>
+                                </li>
+                                <li class="flex gap-2">
+                                    <span class="text-indigo-400 font-extrabold">•</span>
+                                    <span><strong>الذكاء الاصطناعي كمرشد:</strong> يُمكن للطلاب الاستعانة بالذكاء الاصطناعي بشكل أخلاقي كأداة عصف ذهني لإيجاد أفكار ريادية ومناسبة.</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <!-- Card 2: Domains -->
+                        <div class="bg-slate-950/50 border border-slate-850 p-6 rounded-2xl space-y-4">
+                            <h3 class="text-lg font-bold text-slate-200">المجالات المتاحة لاختيار القضية</h3>
+                            <div class="grid grid-cols-2 gap-3">
+                                <div class="bg-slate-900 p-3 rounded-xl border border-slate-800">
+                                    <span class="text-xl mb-1.5 block">🎓</span>
+                                    <h4 class="text-xs font-bold text-indigo-400 mb-1">المجال التعليمي</h4>
+                                    <p class="text-[10px] text-slate-500 leading-normal">ابتكار أساليب تعلّم، وحل الفاقد التعليمي بالمدارس.</p>
+                                </div>
+                                <div class="bg-slate-900 p-3 rounded-xl border border-slate-800">
+                                    <span class="text-xl mb-1.5 block">🏥</span>
+                                    <h4 class="text-xs font-bold text-indigo-400 mb-1">المجال الصحي</h4>
+                                    <p class="text-[10px] text-slate-500 leading-normal">تنظيم الاستشارات، ومتابعة السجلات الطبية الافتراضية.</p>
+                                </div>
+                                <div class="bg-slate-900 p-3 rounded-xl border border-slate-800">
+                                    <span class="text-xl mb-1.5 block">🏗️</span>
+                                    <h4 class="text-xs font-bold text-indigo-400 mb-1">المجال الهندسي</h4>
+                                    <p class="text-[10px] text-slate-500 leading-normal">إدارة وترشيد استهلاك الطاقة والموارد الذكية والمستدامة.</p>
+                                </div>
+                                <div class="bg-slate-900 p-3 rounded-xl border border-slate-800">
+                                    <span class="text-xl mb-1.5 block">🤝</span>
+                                    <h4 class="text-xs font-bold text-indigo-400 mb-1">المجال المجتمعي</h4>
+                                    <p class="text-[10px] text-slate-500 leading-normal">إدارة العمل التطوعي، ونشر قنوات المساعدة الإنسانية.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Examples showcase -->
+                    <div class="bg-slate-950 border border-slate-850 rounded-2xl p-6 space-y-4">
+                        <h3 class="text-md font-bold text-slate-200 flex items-center gap-2">
+                            <span>💡</span> أمثلة ممتازة ومقترحة للمشاريع العملية لطلاب ICDL في UCAS:
+                        </h3>
+                        
+                        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+                            <div class="bg-slate-900/60 p-4 rounded-xl border border-slate-800 space-y-3 flex flex-col justify-between">
+                                <div class="space-y-1.5">
+                                    <span class="inline-block text-[9px] bg-indigo-500/10 text-indigo-400 border border-indigo-500/20 px-2 py-0.5 rounded-md font-semibold">المجال التعليمي</span>
+                                    <h4 class="text-xs font-bold text-slate-200">منصة تنوير التعليمية للأطفال</h4>
+                                    <p class="text-[10px] text-slate-400 leading-normal"><strong>المشكلة:</strong> صعوبة الحصول على مصادر تعليمية تفاعلية مجانية للأطفال.</p>
+                                </div>
+                                <div class="pt-2 border-t border-slate-800/80">
+                                    <p class="text-[10px] text-slate-500 leading-normal"><strong>تطبيق الـ ICDL:</strong> عمل استمارات Google Forms لقياس الرأي، وتصميم نماذج دروس بـ PowerPoint، وكتابة تقرير Word مقترح.</p>
+                                </div>
+                            </div>
+
+                            <div class="bg-slate-900/60 p-4 rounded-xl border border-slate-800 space-y-3 flex flex-col justify-between">
+                                <div class="space-y-1.5">
+                                    <span class="inline-block text-[9px] bg-indigo-500/10 text-indigo-400 border border-indigo-500/20 px-2 py-0.5 rounded-md font-semibold">المجال الصحي والاجتماعي</span>
+                                    <h4 class="text-xs font-bold text-slate-200">تطبيق صحتي في بيتي لكبار السن</h4>
+                                    <p class="text-[10px] text-slate-400 leading-normal"><strong>المشكلة:</strong> صعوبة وصول كبار السن للمستشفيات للمتابعة الروتينية لمرض السكري الضغط.</p>
+                                </div>
+                                <div class="pt-2 border-t border-slate-800/80">
+                                    <p class="text-[10px] text-slate-500 leading-normal"><strong>تطبيق الـ ICDL:</strong> بناء ملفات Excel وجداول Sheets لرصد بيانات المرضى، وتصميم استبيان رصد، وتصميم دليل إرشادي بـ Google Docs.</p>
+                                </div>
+                            </div>
+
+                            <div class="bg-slate-900/60 p-4 rounded-xl border border-slate-800 space-y-3 flex flex-col justify-between">
+                                <div class="space-y-1.5">
+                                    <span class="inline-block text-[9px] bg-indigo-500/10 text-indigo-400 border border-indigo-500/20 px-2 py-0.5 rounded-md font-semibold">المجال الهندسي والبيئي</span>
+                                    <h4 class="text-xs font-bold text-slate-200">نظام حصاد التفاعلي للمياه والري</h4>
+                                    <p class="text-[10px] text-slate-400 leading-normal"><strong>المشكلة:</strong> الهدر الكبير لمياه الري الزراعي وعدم متابعة جداول الاستهلاك بشكل ذكي وسريع.</p>
+                                </div>
+                                <div class="pt-2 border-t border-slate-800/80">
+                                    <p class="text-[10px] text-slate-500 leading-normal"><strong>تطبيق الـ ICDL:</strong> إعداد ميزانية وجداول تحليل مياه افتراضية بالـ Excel، وعرض تقديمي PowerPoint يشرح ميزات النظام للبلديات.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 4. SOFTWARE TAB PANEL -->
+                <section id="tab-software" class="tab-panel space-y-8">
+                    <!-- Intro Header Card -->
+                    <div class="bg-slate-950/60 border border-slate-800 p-6 rounded-2xl space-y-2">
+                        <span class="text-xs font-bold text-indigo-400 uppercase tracking-widest">المرحلة الثالثة</span>
+                        <h2 class="text-2xl font-bold text-slate-200">التطبيقات والبرمجيات المطلوبة بالمشروع</h2>
+                        <p class="text-xs text-slate-400 leading-relaxed">
+                            يسعى المشروع لتمكين الطلاب من استثمار حزمة التطبيقات السحابية والمكتبية الأكثر شهرة في العالم التشاركي. يتم تقييمهم على مدى تطبيق مهارات الـ ICDL في تجميع وترتيب وتقديم الفكرة والمخرجات.
+                        </p>
+                    </div>
+
+                    <!-- Software Requirements Cards -->
+                    <div class="grid md:grid-cols-2 gap-6">
+                        
+                        <!-- Word & Docs -->
+                        <div class="bg-slate-950/50 border border-slate-850 p-6 rounded-2xl space-y-4">
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center gap-3">
+                                    <span class="p-2 bg-blue-500/10 rounded-xl text-blue-400">📄</span>
+                                    <h3 class="text-sm font-bold text-slate-200">معالجة النصوص وكتابة التقرير</h3>
+                                </div>
+                                <span class="text-[10px] bg-slate-900 border border-slate-800 text-slate-400 px-2.5 py-1 rounded-full">Word & Docs</span>
+                            </div>
+                            <p class="text-xs text-slate-400 leading-relaxed">
+                                يُكتب التقرير الرئيسي للمشروع بشكل تعاوني مستمر. يجب تنسيقه بأعلى درجات الاحترافية متضمناً الأقسام التالية:
+                            </p>
+                            <div class="bg-slate-900/50 p-3 rounded-xl border border-slate-800 space-y-2 text-[11px] text-slate-300">
+                                <div>• غلاف للمشروع يحتوي على تفاصيل الطلاب، المادة وشعار الكلية UCAS.</div>
+                                <div>• جدول محتويات تلقائي، ترقيم الصفحات، وهوامش منسقة.</div>
+                                <div>• كتابة المقدمة، المشكلة، الأهداف، روابط السحابة الإلكترونية.</div>
+                            </div>
+                        </div>
+
+                        <!-- Slides & PPT -->
+                        <div class="bg-slate-950/50 border border-slate-850 p-6 rounded-2xl space-y-4">
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center gap-3">
+                                    <span class="p-2 bg-amber-500/10 rounded-xl text-amber-400">🎨</span>
+                                    <h3 class="text-sm font-bold text-slate-200">العرض التقديمي للجمهور</h3>
+                                </div>
+                                <span class="text-[10px] bg-slate-900 border border-slate-800 text-slate-400 px-2.5 py-1 rounded-full">Slides & PowerPoint</span>
+                            </div>
+                            <p class="text-xs text-slate-400 leading-relaxed">
+                                تصميم شرائح بصرية مبهرة لعرض المخرجات أمام الزملاء ومدرس المساق. يجب التركيز على:
+                            </p>
+                            <div class="bg-slate-900/50 p-3 rounded-xl border border-slate-800 space-y-2 text-[11px] text-slate-300">
+                                <div>• وحدة الهوية البصرية (ألوان متناسقة ومريحة وخلفيات موحدة).</div>
+                                <div>• اختزال النصوص الطويلة في نقاط مرئية، رسوم بيانية وتوجيهات.</div>
+                                <div>• حركات انتقالية ومؤثرات دخول خفيفة ومحترفة دون تشتيت.</div>
+                            </div>
+                        </div>
+
+                        <!-- Excel & Sheets -->
+                        <div class="bg-slate-950/50 border border-slate-850 p-6 rounded-2xl space-y-4">
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center gap-3">
+                                    <span class="p-2 bg-emerald-500/10 rounded-xl text-emerald-400">📊</span>
+                                    <h3 class="text-sm font-bold text-slate-200">إدارة الجداول وتحليل البيانات</h3>
+                                </div>
+                                <span class="text-[10px] bg-slate-900 border border-slate-800 text-slate-400 px-2.5 py-1 rounded-full">Excel & Sheets</span>
+                            </div>
+                            <p class="text-xs text-slate-400 leading-relaxed">
+                                تصميم جداول رصد ميزانية للمشروع أو رصد إجابات استطلاع الرأي والتحليل الرقمي:
+                            </p>
+                            <div class="bg-slate-900/50 p-3 rounded-xl border border-slate-800 space-y-2 text-[11px] text-slate-300">
+                                <div>• استخدام معادلات الحساب والدوال الأساسية (SUM, AVERAGE, COUNT).</div>
+                                <div>• جدول رسوم بيانية ذات مظهر جذاب تعكس النتائج بوضوح.</div>
+                                <div>• تنسيق شرطي وإبراز الخلايا المهمة بناءً على القيم المدخلة.</div>
+                            </div>
+                        </div>
+
+                        <!-- Google Forms -->
+                        <div class="bg-slate-950/50 border border-slate-850 p-6 rounded-2xl space-y-4">
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center gap-3">
+                                    <span class="p-2 bg-purple-500/10 rounded-xl text-purple-400">📝</span>
+                                    <h3 class="text-sm font-bold text-slate-200">الاستمارات الرقمية للتقييم والبيانات</h3>
+                                </div>
+                                <span class="text-[10px] bg-slate-900 border border-slate-800 text-slate-400 px-2.5 py-1 rounded-full">Google Forms</span>
+                            </div>
+                            <p class="text-xs text-slate-400 leading-relaxed">
+                                بناء استبيان رأي أو استمارة تجميع إجابات موجهة للمجتمع المستهدف حول القضية:
+                            </p>
+                            <div class="bg-slate-900/50 p-3 rounded-xl border border-slate-800 space-y-2 text-[11px] text-slate-300">
+                                <div>• تنوع نماذج الأسئلة (اختيار متعدد، فقرة، شبكة خيارات).</div>
+                                <div>• ربط الاستمارة بملفات البيانات لتجميع البيانات وإعطاء تحليلات سريعة.</div>
+                                <div>• دمج رابط النموذج ليكون متاحاً لعامة الناس أو للفريق.</div>
+                            </div>
+                        </div>
+
+                    </div>
+                </section>
+
+                <!-- 5. AI TAB PANEL -->
+                <section id="tab-ai" class="tab-panel space-y-8">
+                    <!-- Intro Header Card -->
+                    <div class="bg-slate-950/60 border border-slate-800 p-6 rounded-2xl space-y-2">
+                        <span class="text-xs font-bold text-indigo-400 uppercase tracking-widest">المرحلة الرابعة</span>
+                        <h2 class="text-2xl font-bold text-slate-200">الذكاء الاصطناعي وأخلاقيات الاستخدام في التعليم</h2>
+                        <p class="text-xs text-slate-400 leading-relaxed">
+                            يُسمح ويُشجع استخدام أدوات الذكاء الاصطناعي المتطورة في مساق الـ ICDL كشريك مساعد، ولكن بشرط رئيسي وهو الالتزام بالأمانة الأكاديمية وفهم مخرجاتها وإبراز تفاصيل استخدامها.
+                        </p>
+                    </div>
+
+                    <!-- Layout AI and Ethics Grid -->
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <!-- AI Use -->
+                        <div class="bg-slate-950/50 border border-slate-850 p-6 rounded-2xl space-y-4">
+                            <h3 class="text-lg font-bold text-slate-200 flex items-center gap-2">
+                                <span class="text-indigo-400">🤖</span> المعايير والأدوات المطلوبة
+                            </h3>
+                            <ul class="space-y-3.5 text-xs text-slate-300">
+                                <li class="flex gap-2">
+                                    <span class="text-emerald-400 font-extrabold">✔</span>
+                                    <span><strong>استخدام أداتين على الأقل:</strong> يُطلب من الطلاب تحديد أداتين مختلفتين من أدوات الذكاء الاصطناعي (مثل ChatGPT, Gemini, Claude, Canva AI) للمساعدة بالبحث والتخطيط.</span>
+                                </li>
+                                <li class="flex gap-2">
+                                    <span class="text-emerald-400 font-extrabold">✔</span>
+                                    <span><strong>توضيح التفاصيل:</strong> توضيح تفصيلي لمراحل التنفيذ العملي والمطالبات (Prompts) التي استُخدمت لعصف الأفكار ومخرجات الأدوات.</span>
+                                </li>
+                                <li class="flex gap-2">
+                                    <span class="text-emerald-400 font-extrabold">✔</span>
+                                    <span><strong>أخلاقيات الذكاء الاصطناعي:</strong> الالتزام بالأمانة، عدم نسخ التقارير بشكل أعمى، وتعديل وصقل المحتوى ليناسب متطلبات المادة وواقعيتها.</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <!-- Ethical guidelines -->
+                        <div class="bg-slate-950/50 border border-slate-850 p-6 rounded-2xl space-y-4">
+                            <h3 class="text-lg font-bold text-slate-200 flex items-center gap-2">
+                                <span class="text-amber-400">⚖</span> ميثاق أخلاقيات استخدام الـ AI لطلابنا
+                            </h3>
+                            <div class="space-y-3">
+                                <div class="bg-slate-900/60 p-3 rounded-xl border border-slate-800">
+                                    <h4 class="text-xs font-bold text-amber-400 mb-1">الشفافية والتصريح</h4>
+                                    <p class="text-[10px] text-slate-400 leading-normal">تضمين فصل خاص في التقرير النهائي يوثق استخدام الأدوات والمطالبات بشكل صريح وموثق بالجدول.</p>
+                                </div>
+                                <div class="bg-slate-900/60 p-3 rounded-xl border border-slate-800">
+                                    <h4 class="text-xs font-bold text-amber-400 mb-1">التعديل والتحقق البشرى</h4>
+                                    <p class="text-[10px] text-slate-400 leading-normal">مراجعة المخرجات وتدقيق صحتها العلمية قبل تضمينها؛ فالـ AI أداة مساعدة وليس بديلاً عن عقل الطالب.</p>
+                                </div>
+                                <div class="bg-slate-900/60 p-3 rounded-xl border border-slate-800">
+                                    <h4 class="text-xs font-bold text-amber-400 mb-1">تطوير المهارات الشخصية</h4>
+                                    <p class="text-[10px] text-slate-400 leading-normal">يجب أن تثبت المناقشة الشفوية مع م. محمد حاتم الإفرنجي فهم الطالب التام لما تم إعداده دون الاعتماد الكلي على توليد الآلة.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Example documentation layout -->
+                    <div class="bg-slate-950 border border-indigo-500/15 rounded-2xl p-6 space-y-4">
+                        <h3 class="text-sm font-bold text-slate-200 flex items-center gap-2">
+                            <span>📝</span> نموذج إرشادي لتوثيق استخدام الذكاء الاصطناعي في التقرير:
+                        </h3>
+                        <div class="bg-slate-900 p-4 rounded-xl border border-slate-800 font-mono text-[11px] leading-relaxed text-indigo-200 space-y-2">
+                            <p class="text-slate-500 font-bold">// جدول توثيق استخدام الـ AI بالتقرير النهائي</p>
+                            <p><strong class="text-slate-300">اسم الأداة المستخدمة:</strong> ChatGPT / Gemini (بناء هيكلة التقرير والعصف الذهني للحلول)</p>
+                            <p><strong class="text-slate-300">نص المطالبة (Prompt) المدخلة:</strong> "اقترح خطة عمل لمشروع مساق ICDL حول مكافحة هدر الطاقة في المستشفيات وأهم الجداول والتحليلات المطلوبة بـ Excel"</p>
+                            <p><strong class="text-slate-300">مرحلة الاستفادة:</strong> تم استخدام المخرجات لتصميم جداول الميزانية وصياغة فقرات الاستبانة التفاعلية بـ Google Forms.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 6. EVALUATION TAB PANEL -->
+                <section id="tab-evaluation" class="tab-panel space-y-8">
+                    <!-- Intro Heading Card -->
+                    <div class="bg-slate-950/60 border border-slate-800 p-6 rounded-2xl space-y-2">
+                        <span class="text-xs font-bold text-indigo-400 uppercase tracking-widest">المرحلة الخامسة</span>
+                        <h2 class="text-2xl font-bold text-slate-200">آليات تقييم الطالب ومناقشته وجاهياً</h2>
+                        <p class="text-xs text-slate-400 leading-relaxed">
+                            من خلال نظام التقييم الشامل للـ ICDL في الكلية الجامعية UCAS، يتم تقييم المشروع بطرق متنوعة ومقاييس عادلة للتأكد من المشاركة الحقيقية لجميع أعضاء الفريق.
+                        </p>
+                    </div>
+
+                    <!-- Assessment Methods -->
+                    <div class="grid md:grid-cols-3 gap-6">
+                        <div class="bg-slate-950/50 border border-slate-850 p-5 rounded-2xl space-y-3">
+                            <span class="text-2xl">📝</span>
+                            <h3 class="text-xs font-bold text-slate-200">01. التقييم الذاتي للطلاب</h3>
+                            <p class="text-[11px] text-slate-400 leading-relaxed">
+                                يقوم كل طالب بتعبئة نموذج إلكتروني مخصص (Self-Assessment Form) لتقييم جهده ودوره ومدى تجاوب وتوافق الفريق مع مخرجات التعلم.
+                            </p>
+                        </div>
+
+                        <div class="bg-slate-950/50 border border-slate-850 p-5 rounded-2xl space-y-3">
+                            <span class="text-2xl">🗣</span>
+                            <h3 class="text-xs font-bold text-slate-200">02. المناقشة الوجاهية والعملية</h3>
+                            <p class="text-[11px] text-slate-400 leading-relaxed">
+                                لقاء وجاهي يجمع م. محمد حاتم الإفرنجي بالمجموعة كاملة. سيطلب من كل طالب إجراء تعديل مباشر أو اختبار مهاري على المشروع لإثبات كفاءته.
+                            </p>
+                        </div>
+
+                        <div class="bg-slate-950/50 border border-slate-850 p-5 rounded-2xl space-y-3">
+                            <span class="text-2xl">⏳</span>
+                            <h3 class="text-xs font-bold text-slate-200">03. الالتزام بالوقت والتعيينات</h3>
+                            <p class="text-[11px] text-slate-400 leading-relaxed">
+                                تقييم مدى الالتزام بتسليم التعيينات السحابية المنظمة في موعدها. يجب على كل طالب تسليم التعيين من حسابه الخاص على الكلاس رووم.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Rules Warning Box -->
+                    <div class="bg-rose-950/30 border border-rose-500/20 rounded-2xl p-6 space-y-4">
+                        <h3 class="text-sm font-bold text-rose-300 flex items-center gap-2">
+                            <span>⚠️</span> ملاحظات مهمة جداً ومصيرية لعلامات الطلاب:
+                        </h3>
+                        <div class="grid md:grid-cols-2 gap-4 text-xs text-slate-300">
+                            <div class="space-y-2">
+                                <p class="font-semibold text-rose-200">• غياب الطالب دون عذر رسمي يقبله المدرس:</p>
+                                <p class="text-slate-400 leading-relaxed">في حال تغيب أي طالب عن حضور جلسة المناقشة الوجاهية دون عذر معتمد يقبله م. محمد حاتم الإفرنجي، تُمنح له الدرجة (صفر) دون التأثير على درجات باقي المجموعة الملتزمين.</p>
+                            </div>
+                            <div class="space-y-2">
+                                <p class="font-semibold text-indigo-300">• الطلاب المسافرون أو ذوو الظروف القهرية:</p>
+                                <p class="text-slate-400 leading-relaxed">إذا كان الطالب مسافراً أو يتعذر حضوره وجاهياً بعذر معتمد، يتم التنسيق مع مدرس المساق للمناقشة الافتراضية عبر Google Meet أو Zoom بالتوازي مع مجموعته.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- INTERACTIVE SCORE SIMULATOR -->
+                    <div class="bg-slate-950 border border-indigo-500/20 rounded-2xl p-6 space-y-6">
+                        <div class="border-b border-slate-800 pb-3">
+                            <h3 class="text-lg font-bold text-slate-100 flex items-center gap-2">
+                                <span>📊</span> حاسبة نقاط محاكاة تقييم المشروع (من 10 - 20 درجة)
+                            </h3>
+                            <p class="text-xs text-slate-400">
+                                حدد علاماتك الافتراضية في كل محور واعرف التقييم النهائي المستحق لمجموعتك في هذا المشروع العملي!
+                            </p>
+                        </div>
+
+                        <div class="grid md:grid-cols-3 gap-6">
+                            <!-- Slider 1 -->
+                            <div class="space-y-2">
+                                <label class="block text-xs font-bold text-slate-300 flex justify-between">
+                                    <span>التقييم الذاتي والالتزام بالتسليم:</span>
+                                    <span id="label-self-score" class="text-indigo-400">5 / 5</span>
+                                </label>
+                                <input 
+                                    type="range" 
+                                    min="1" 
+                                    max="5" 
+                                    value="5"
+                                    id="slider-self-score"
+                                    oninput="calculateProjectGrades()"
+                                    class="w-full accent-indigo-500 bg-slate-900 cursor-pointer"
+                                />
+                                <span class="block text-[10px] text-slate-500 text-left">يشمل تسليمات المنصة الذاتية ونموذج المراجعة</span>
+                            </div>
+
+                            <!-- Slider 2 -->
+                            <div class="space-y-2">
+                                <label class="block text-xs font-bold text-slate-300 flex justify-between">
+                                    <span>العمل الفني والمناقشة الشفوية:</span>
+                                    <span id="label-discussion-score" class="text-indigo-400">10 / 10</span>
+                                </label>
+                                <input 
+                                    type="range" 
+                                    min="2" 
+                                    max="10" 
+                                    value="10"
+                                    id="slider-discussion-score"
+                                    oninput="calculateProjectGrades()"
+                                    class="w-full accent-indigo-500 bg-slate-900 cursor-pointer"
+                                />
+                                <span class="block text-[10px] text-slate-500 text-left">التعديل المباشر أثناء اللقاء الوجاهي مع المدرس</span>
+                            </div>
+
+                            <!-- Slider 3 -->
+                            <div class="space-y-2">
+                                <label class="block text-xs font-bold text-slate-300 flex justify-between">
+                                    <span>توثيق الأدوات وجودة التقرير:</span>
+                                    <span id="label-ontime-score" class="text-indigo-400">5 / 5</span>
+                                </label>
+                                <input 
+                                    type="range" 
+                                    min="1" 
+                                    max="5" 
+                                    value="5"
+                                    id="slider-ontime-score"
+                                    oninput="calculateProjectGrades()"
+                                    class="w-full accent-indigo-500 bg-slate-900 cursor-pointer"
+                                />
+                                <span class="block text-[10px] text-slate-500 text-left">تنسيق الـ Word واستخدام الـ AI وعرض الـ PPT</span>
+                            </div>
+                        </div>
+
+                        <!-- Grade Result Card -->
+                        <div class="bg-gradient-to-r from-indigo-950 via-slate-900 to-indigo-950 p-5 rounded-xl border border-indigo-500/20 flex flex-col md:flex-row items-center justify-between gap-4">
+                            <div class="text-right">
+                                <span class="block text-xs text-slate-400 font-semibold mb-1">الدرجة الإجمالية المقدرة للمشروع:</span>
+                                <h4 class="text-lg font-bold text-indigo-300">تطبيق محاكاة معايير جودة الكلية الجامعية UCAS</h4>
+                            </div>
+                            <div class="text-center bg-slate-950 px-6 py-3 rounded-xl border border-slate-800">
+                                <span class="block text-[10px] text-slate-500 uppercase font-bold">المجموع المقدر</span>
+                                <span class="text-3xl font-black text-amber-400"><span id="summed-total-score">20</span> <span class="text-sm font-semibold text-slate-400">/ 20</span></span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 7. SUBMISSION TAB PANEL -->
+                <section id="tab-submission" class="tab-panel space-y-8">
+                    <!-- Intro Card -->
+                    <div class="bg-slate-950/60 border border-slate-800 p-6 rounded-2xl space-y-2">
+                        <span class="text-xs font-bold text-indigo-400 uppercase tracking-widest">المرحلة الأخيرة</span>
+                        <h2 class="text-2xl font-bold text-slate-200">شروط التسليم والخط الزمني للمشروع</h2>
+                        <p class="text-xs text-slate-400 leading-relaxed">
+                            من أجل تسليم متميز ومنظم للمشروع يضمن لك الحصول على الدرجات العليا، يُرجى الالتزام بالمعايير التقنية التالية لتعبئة الملف السحابي.
+                        </p>
+                    </div>
+
+                    <!-- Guidelines and details -->
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <!-- Card 1 -->
+                        <div class="bg-slate-950/50 border border-slate-850 p-6 rounded-2xl space-y-4">
+                            <h3 class="text-lg font-bold text-slate-200 flex items-center gap-2">
+                                <span>☁️</span> متطلبات تسليم المجلد السحابي
+                            </h3>
+                            <ul class="space-y-3.5 text-xs text-slate-300">
+                                <li class="flex items-start gap-2">
+                                    <span class="text-indigo-400 mt-1">✓</span>
+                                    <span><strong>تسليم مجلد سحابي منظم:</strong> يُرفع المشروع في مجلد واحد منسق ومقسّم بشكل واضح على Google Drive أو OneDrive.</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="text-indigo-400 mt-1">✓</span>
+                                    <span><strong>إرسال روابط الملفات:</strong> تضمين كافة روابط الملفات التشاركية ونماذج العرض والتقارير داخل التقرير المكتوب الرئيسي.</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="text-indigo-400 mt-1">✓</span>
+                                    <span><strong>التسليم عبر Google Classroom:</strong> يتم الرفع من خلال المنصة التعليمية لـ UCAS عبر تعيينات المشروع المحددة.</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <!-- Card 2 -->
+                        <div class="bg-slate-950/50 border border-slate-850 p-6 rounded-2xl space-y-4">
+                            <h3 class="text-lg font-bold text-slate-200 flex items-center gap-2">
+                                <span>📅</span> المواعيد والخط الزمني للأسبوع 14
+                            </h3>
+                            <ul class="space-y-3.5 text-xs text-slate-300">
+                                <li class="flex items-start gap-2">
+                                    <span class="text-purple-400 mt-1">⏳</span>
+                                    <span><strong>الموعد النهائي للتسليم:</strong> يوم الخميس من الأسبوع الرابع عشر للفصل الدراسي الثاني - الموافق تاريخ <strong>23/07/2026</strong>.</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="text-purple-400 mt-1">⏳</span>
+                                    <span><strong>بدء التقييم والمناقشات:</strong> ينطلق التنسيق لتقييم ومناقشة المشاريع مع بدء الأسبوع الـ 14 مباشرة عبر قائد المجموعة ومدرس المساق م. محمد حاتم الإفرنجي.</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="text-purple-400 mt-1">⏳</span>
+                                    <span><strong>فرصة العرض بالمعارض:</strong> في حال ارتقى جودة المشروع لمستويات متقدمة، سيتم ترشيحه للمشاركة في المعرض الوجاهي أو المعرض الافتراضي في الكلية.</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Interactive Checklist Widget -->
+                    <div class="bg-slate-950 border border-indigo-500/20 rounded-2xl p-6 space-y-6">
+                        <div class="border-b border-slate-800 pb-3">
+                            <h3 class="text-lg font-bold text-slate-100 flex items-center gap-2">
+                                <span>✓</span> مخطط مهام المشروع التفاعلي لطلبة UCAS
+                            </h3>
+                            <p class="text-xs text-slate-400">
+                                قم بتثبيت وتحديد المهام التي قمت بإنجازها مع زملائك لتراقب النسبة المئوية لإنجاز مشروع الـ ICDL!
+                            </p>
+                        </div>
+
+                        <!-- Checklist Container -->
+                        <div id="checklist-tasks-container" class="grid md:grid-cols-2 gap-3.5">
+                            <div onclick="toggleTaskItem(1)" id="task-card-1" class="p-3.5 rounded-xl border transition-all duration-200 flex items-center justify-between cursor-pointer bg-slate-900 border-slate-800 text-slate-400 hover:border-slate-700">
+                                <div class="flex items-center gap-3">
+                                    <span id="task-status-1" class="text-lg">⬜</span>
+                                    <span class="text-xs leading-relaxed">تشكيل المجموعة وتحديد القائد (3 أو 5 طلاب)</span>
+                                </div>
+                                <span class="text-[9px] bg-slate-950 px-2 py-0.5 rounded-md border border-slate-800 text-slate-500 uppercase">groups</span>
+                            </div>
+
+                            <div onclick="toggleTaskItem(2)" id="task-card-2" class="p-3.5 rounded-xl border transition-all duration-200 flex items-center justify-between cursor-pointer bg-slate-900 border-slate-800 text-slate-400 hover:border-slate-700">
+                                <div class="flex items-center gap-3">
+                                    <span id="task-status-2" class="text-lg">⬜</span>
+                                    <span class="text-xs leading-relaxed">عقد الاجتماع الأول على Meet/Zoom وتسجيل لقطة منه</span>
+                                </div>
+                                <span class="text-[9px] bg-slate-950 px-2 py-0.5 rounded-md border border-slate-800 text-slate-500 uppercase">groups</span>
+                            </div>
+
+                            <div onclick="toggleTaskItem(3)" id="task-card-3" class="p-3.5 rounded-xl border transition-all duration-200 flex items-center justify-between cursor-pointer bg-slate-900 border-slate-800 text-slate-400 hover:border-slate-700">
+                                <div class="flex items-center gap-3">
+                                    <span id="task-status-3" class="text-lg">⬜</span>
+                                    <span class="text-xs leading-relaxed">تحديد عنوان المشروع والمشكلة المجتمعية المطروحة</span>
+                                </div>
+                                <span class="text-[9px] bg-slate-950 px-2 py-0.5 rounded-md border border-slate-800 text-slate-500 uppercase">idea</span>
+                            </div>
+
+                            <div onclick="toggleTaskItem(4)" id="task-card-4" class="p-3.5 rounded-xl border transition-all duration-200 flex items-center justify-between cursor-pointer bg-slate-900 border-slate-800 text-slate-400 hover:border-slate-700">
+                                <div class="flex items-center gap-3">
+                                    <span id="task-status-4" class="text-lg">⬜</span>
+                                    <span class="text-xs leading-relaxed">صياغة التقرير المشترك على Google Docs واستخدام Word</span>
+                                </div>
+                                <span class="text-[9px] bg-slate-950 px-2 py-0.5 rounded-md border border-slate-800 text-slate-500 uppercase">software</span>
+                            </div>
+
+                            <div onclick="toggleTaskItem(5)" id="task-card-5" class="p-3.5 rounded-xl border transition-all duration-200 flex items-center justify-between cursor-pointer bg-slate-900 border-slate-800 text-slate-400 hover:border-slate-700">
+                                <div class="flex items-center gap-3">
+                                    <span id="task-status-5" class="text-lg">⬜</span>
+                                    <span class="text-xs leading-relaxed">بناء العرض التقديمي المتميز على Google Slides أو PowerPoint</span>
+                                </div>
+                                <span class="text-[9px] bg-slate-950 px-2 py-0.5 rounded-md border border-slate-800 text-slate-500 uppercase">software</span>
+                            </div>
+
+                            <div onclick="toggleTaskItem(6)" id="task-card-6" class="p-3.5 rounded-xl border transition-all duration-200 flex items-center justify-between cursor-pointer bg-slate-900 border-slate-800 text-slate-400 hover:border-slate-700">
+                                <div class="flex items-center gap-3">
+                                    <span id="task-status-6" class="text-lg">⬜</span>
+                                    <span class="text-xs leading-relaxed">تصميم نموذج لجمع البيانات والتقييم على Google Forms</span>
+                                </div>
+                                <span class="text-[9px] bg-slate-950 px-2 py-0.5 rounded-md border border-slate-800 text-slate-500 uppercase">software</span>
+                            </div>
+
+                            <div onclick="toggleTaskItem(7)" id="task-card-7" class="p-3.5 rounded-xl border transition-all duration-200 flex items-center justify-between cursor-pointer bg-slate-900 border-slate-800 text-slate-400 hover:border-slate-700">
+                                <div class="flex items-center gap-3">
+                                    <span id="task-status-7" class="text-lg">⬜</span>
+                                    <span class="text-xs leading-relaxed">إنشاء جداول التحليل والرسوم البيانية عبر Excel / Sheets</span>
+                                </div>
+                                <span class="text-[9px] bg-slate-950 px-2 py-0.5 rounded-md border border-slate-800 text-slate-500 uppercase">software</span>
+                            </div>
+
+                            <div onclick="toggleTaskItem(8)" id="task-card-8" class="p-3.5 rounded-xl border transition-all duration-200 flex items-center justify-between cursor-pointer bg-slate-900 border-slate-800 text-slate-400 hover:border-slate-700">
+                                <div class="flex items-center gap-3">
+                                    <span id="task-status-8" class="text-lg">⬜</span>
+                                    <span class="text-xs leading-relaxed">استخدام أداتين ذكاء اصطناعي وتوثيقهما في التقرير</span>
+                                </div>
+                                <span class="text-[9px] bg-slate-950 px-2 py-0.5 rounded-md border border-slate-800 text-slate-500 uppercase">ai</span>
+                            </div>
+
+                            <div onclick="toggleTaskItem(9)" id="task-card-9" class="p-3.5 rounded-xl border transition-all duration-200 flex items-center justify-between cursor-pointer bg-slate-900 border-slate-800 text-slate-400 hover:border-slate-700">
+                                <div class="flex items-center gap-3">
+                                    <span id="task-status-9" class="text-lg">⬜</span>
+                                    <span class="text-xs leading-relaxed">تنسيق مجلد سحابي منظم ورفع الروابط كاملة على المنصة</span>
+                                </div>
+                                <span class="text-[9px] bg-slate-950 px-2 py-0.5 rounded-md border border-slate-800 text-slate-500 uppercase">submission</span>
+                            </div>
+
+                            <div onclick="toggleTaskItem(10)" id="task-card-10" class="p-3.5 rounded-xl border transition-all duration-200 flex items-center justify-between cursor-pointer bg-slate-900 border-slate-800 text-slate-400 hover:border-slate-700">
+                                <div class="flex items-center gap-3">
+                                    <span id="task-status-10" class="text-lg">⬜</span>
+                                    <span class="text-xs leading-relaxed">التحضير للمناقشة الشفوية والوجاهية مع م. محمد حاتم الإفرنجي</span>
+                                </div>
+                                <span class="text-[9px] bg-slate-950 px-2 py-0.5 rounded-md border border-slate-800 text-slate-500 uppercase">evaluation</span>
+                            </div>
+                        </div>
+
+                        <!-- Progress Display panel -->
+                        <div class="bg-slate-900 p-4 rounded-xl border border-slate-800 flex items-center justify-between gap-4">
+                            <div class="space-y-1">
+                                <span class="block text-xs font-bold text-indigo-400">معدل التقدم الإجمالي لمشروعك:</span>
+                                <p class="text-[11px] text-slate-400">أنجزت <span id="label-completed-count">0</span> من أصل 10 من الخطوات الإرشادية للمشروع</p>
+                            </div>
+                            <div class="text-right">
+                                <span id="label-completed-percentage" class="text-2xl font-black text-white">0%</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- EXHIBITION NOTIFICATION FOOTER BANNER -->
+                <div class="bg-gradient-to-r from-emerald-950/60 via-slate-950 to-slate-950 border border-emerald-500/20 rounded-2xl p-6 flex flex-col md:flex-row items-center justify-between gap-4 shadow-xl">
+                    <div class="flex items-center gap-4 text-center md:text-right">
+                        <span class="text-3xl">🏆</span>
+                        <div>
+                            <h4 class="text-sm font-bold text-emerald-400">فرصة للتألق والتميز الإبداعي في UCAS</h4>
+                            <p class="text-xs text-slate-300 leading-relaxed max-w-xl">
+                                المشاريع المتميزة والتي ستبدي جودة تطبيق عالية وأفكاراً ريادية واعدة، سيتم تكريمها وعرضها في **معرض وجاهي ومعرض افتراضي** على مستوى الكلية لتبقى بصمة نجاح لكم!
+                            </p>
+                        </div>
+                    </div>
+                    <span class="px-4 py-2 bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 rounded-xl text-xs font-bold whitespace-nowrap">ثقتنا في تميزكم مطلقة</span>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- FOOTER GENERAL -->
+    <footer class="bg-slate-950 border-t border-slate-800/80 px-4 py-4 text-center text-xs text-slate-500">
+        <p>© 2026 مساق مقدمة في استخدام الحاسوب ICDL. صمم بحب الكلية الجامعية للعلوم التطبيقية - UCAS.</p>
+    </footer>
+
+    <!-- INTERACTIVE JAVASCRIPT ENGINE -->
+    <script>
+        // State variables
+        let activeTab = 'home';
+        let sidebarOpen = true;
+        let groupSize = 5;
+        
+        // Checklist Data State
+        const taskStates = {
+            1: false, 2: false, 3: false, 4: false, 5: false,
+            6: false, 7: false, 8: false, 9: false, 10: false
+        };
+
+        // On Load Initializations
+        window.onload = function() {
+            startCountdown();
+            changeGroupSize(5);
+            updateChecklistProgress();
+
+            if (window.innerWidth < 1024) {
+                sidebarOpen = false;
+                document.getElementById('sidebar-menu').classList.add('w-0', 'translate-x-full');
+            }
+        };
+
+        // Sidebar collapse logic
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar-menu');
+            if (sidebarOpen) {
+                sidebar.classList.remove('w-80', 'translate-x-0');
+                sidebar.classList.add('w-0', 'translate-x-full');
+                sidebarOpen = false;
+            } else {
+                sidebar.classList.remove('w-0', 'translate-x-full');
+                sidebar.classList.add('w-80', 'translate-x-0');
+                sidebarOpen = true;
+            }
+        }
+
+        // Tab switcher
+        function switchTab(tabId) {
+            const panels = document.querySelectorAll('.tab-panel');
+            panels.forEach(panel => panel.classList.remove('active'));
+
+            const targetPanel = document.getElementById(`tab-${tabId}`);
+            if (targetPanel) {
+                targetPanel.classList.add('active');
+            }
+
+            const buttons = document.querySelectorAll('.sidebar-btn');
+            buttons.forEach(btn => {
+                btn.className = "sidebar-btn w-full flex items-center gap-3 px-3 py-3 rounded-xl text-right transition-all duration-200 group text-slate-400 hover:bg-slate-900 hover:text-slate-200";
+            });
+
+            const activeBtn = document.getElementById(`nav-${tabId}`);
+            if (activeBtn) {
+                activeBtn.className = "sidebar-btn w-full flex items-center gap-3 px-3 py-3 rounded-xl text-right transition-all duration-200 group bg-gradient-to-l from-indigo-600/20 to-purple-600/10 border-r-4 border-indigo-500 text-white font-medium shadow-md";
+            }
+
+            if (window.innerWidth < 1024) {
+                toggleSidebar();
+            }
+
+            activeTab = tabId;
+            document.querySelector('main').scrollTop = 0;
+        }
+
+        // Custom Toast Notification
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            
+            const bgColor = type === 'success' ? 'bg-emerald-950/90 border-emerald-500/50' : 'bg-red-950/90 border-red-500/50';
+            const icon = type === 'success' ? '✅' : '⚠️';
+            const textColor = type === 'success' ? 'text-emerald-300' : 'text-red-300';
+
+            toast.className = `${bgColor} border p-4 rounded-xl shadow-xl flex items-start gap-3 text-xs ${textColor} animate-fadeIn`;
+            toast.innerHTML = `
+                <span>${icon}</span>
+                <div class="flex-1">${message}</div>
+                <button onclick="this.parentElement.remove()" class="text-slate-400 hover:text-white">&times;</button>
+            `;
+
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.remove();
+            }, 4500);
+        }
+
+        // Live Countdown Clock to July 23, 2026
+        function startCountdown() {
+            const targetDate = new Date('2026-07-23T23:59:59').getTime();
+            
+            function updateClock() {
+                const now = new Date().getTime();
+                const difference = targetDate - now;
+
+                if (difference <= 0) {
+                    document.getElementById('countdown-days').innerText = "00";
+                    document.getElementById('countdown-hours').innerText = "00";
+                    document.getElementById('countdown-minutes').innerText = "00";
+                    document.getElementById('countdown-seconds').innerText = "00";
+                } else {
+                    const days = Math.floor(difference / (1000 * 60 * 60 * 24));
+                    const hours = Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                    const minutes = Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60));
+                    const seconds = Math.floor((difference % (1000 * 60)) / 1000);
+
+                    document.getElementById('countdown-days').innerText = String(days).padStart(2, '0');
+                    document.getElementById('countdown-hours').innerText = String(hours).padStart(2, '0');
+                    document.getElementById('countdown-minutes').innerText = String(minutes).padStart(2, '0');
+                    document.getElementById('countdown-seconds').innerText = String(seconds).padStart(2, '0');
+                }
+            }
+
+            updateClock();
+            setInterval(updateClock, 1000);
+        }
+
+        // Team group configuration change
+        function changeGroupSize(size) {
+            groupSize = size;
+            
+            const btn3 = document.getElementById('btn-group-3');
+            const btn5 = document.getElementById('btn-group-5');
+            
+            const mb3 = document.getElementById('container-member-3');
+            const mb4 = document.getElementById('container-member-4');
+
+            if (size === 3) {
+                btn3.className = "px-4 py-1.5 rounded-lg text-xs font-bold transition-all bg-indigo-600 text-white shadow-md";
+                btn5.className = "px-4 py-1.5 rounded-lg text-xs font-bold transition-all text-slate-400 hover:text-white";
+                
+                mb3.classList.add('hidden');
+                mb4.classList.add('hidden');
+            } else {
+                btn5.className = "px-4 py-1.5 rounded-lg text-xs font-bold transition-all bg-indigo-600 text-white shadow-md";
+                btn3.className = "px-4 py-1.5 rounded-lg text-xs font-bold transition-all text-slate-400 hover:text-white";
+                
+                mb3.classList.remove('hidden');
+                mb4.classList.remove('hidden');
+            }
+
+            document.getElementById('assigned-roles-panel').classList.add('hidden');
+        }
+
+        // Assign Roles Logic
+        function assignTeamRoles() {
+            const leaderName = document.getElementById('input-leader').value.trim();
+
+            if (!leaderName) {
+                showToast("الرجاء إدخال اسم قائد المجموعة أولاً لتوزيع الأدوار المتاحة!", "error");
+                return;
+            }
+
+            const m1 = document.getElementById('input-member-1').value.trim();
+            const m2 = document.getElementById('input-member-2').value.trim();
+            const m3 = document.getElementById('input-member-3').value.trim();
+            const m4 = document.getElementById('input-member-4').value.trim();
+
+            const roles5 = [
+                { role: "قائد المجموعة ومسؤول التواصل والدمج العام", icon: "👑" },
+                { role: "أخصائي معالجة النصوص (Word & Google Docs) وكتابة التقرير", icon: "📄" },
+                { role: "أخصائي العروض التقديمية ومهندس الشرائح (PowerPoint)", icon: "🎨" },
+                { role: "محلل البيانات وجداول البيانات (Excel & Sheets)", icon: "📊" },
+                { role: "أخصائي الاستمارات وأدوات الذكاء الاصطناعي (Forms & AI)", icon: "🤖" }
+            ];
+
+            const roles3 = [
+                { role: "قائد المجموعة ومسؤول التقرير (Word & Docs) والتواصل", icon: "👑" },
+                { role: "مصمم العروض والشرائح (PowerPoint & Slides) والتصميم الجمالي", icon: "🎨" },
+                { role: "مسؤول الجداول والاستمارات والذكاء الاصطناعي (Excel & Forms & AI)", icon: "📈" }
+            ];
+
+            const activeRolesList = (groupSize === 5) ? roles5 : roles3;
+            const enteredNames = [leaderName, m1, m2, m3, m4].filter(n => n !== '');
+            const finalNames = [];
+
+            for (let i = 0; i < groupSize; i++) {
+                if (enteredNames[i]) {
+                    finalNames.push(enteredNames[i]);
+                } else {
+                    finalNames.push(`عضو فريق ${i + 1}`);
+                }
+            }
+
+            const gridContainer = document.getElementById('assigned-roles-grid');
+            gridContainer.innerHTML = '';
+
+            activeRolesList.forEach((roleObj, idx) => {
+                const studentName = finalNames[idx];
+                const cardHtml = `
+                    <div class="bg-slate-950 p-4 rounded-xl border border-slate-800 flex items-start gap-3">
+                        <span class="text-xl p-2 bg-slate-900 rounded-lg">${roleObj.icon}</span>
+                        <div class="space-y-1">
+                            <span class="block text-[11px] text-slate-500 font-bold uppercase">المسؤولية البرمجية</span>
+                            <span class="block text-xs font-bold text-slate-200">${roleObj.role}</span>
+                            <span class="block text-xs text-indigo-400 font-semibold mt-1">المنفذ: ${studentName}</span>
+                        </div>
+                    </div>
+                `;
+                gridContainer.innerHTML += cardHtml;
+            });
+
+            document.getElementById('assigned-roles-panel').classList.remove('hidden');
+            showToast("تم توزيع المسؤوليات والمهام المقترحة بالعدالة!");
+        }
+
+        // Live evaluation calculations
+        function calculateProjectGrades() {
+            const selfVal = parseInt(document.getElementById('slider-self-score').value);
+            const discVal = parseInt(document.getElementById('slider-discussion-score').value);
+            const ontimeVal = parseInt(document.getElementById('slider-ontime-score').value);
+
+            document.getElementById('label-self-score').innerText = `${selfVal} / 5`;
+            document.getElementById('label-discussion-score').innerText = `${discVal} / 10`;
+            document.getElementById('label-ontime-score').innerText = `${ontimeVal} / 5`;
+
+            const sumTotal = selfVal + discVal + ontimeVal;
+            document.getElementById('summed-total-score').innerText = sumTotal;
+        }
+
+        // Task check Toggles logic
+        function toggleTaskItem(id) {
+            taskStates[id] = !taskStates[id];
+
+            const card = document.getElementById(`task-card-${id}`);
+            const statusIndicator = document.getElementById(`task-status-${id}`);
+
+            if (taskStates[id]) {
+                card.className = "p-3.5 rounded-xl border transition-all duration-200 flex items-center justify-between cursor-pointer bg-indigo-950/30 border-indigo-500/40 text-slate-200";
+                statusIndicator.innerText = "✅";
+            } else {
+                card.className = "p-3.5 rounded-xl border transition-all duration-200 flex items-center justify-between cursor-pointer bg-slate-900 border-slate-800 text-slate-400 hover:border-slate-700";
+                statusIndicator.innerText = "⬜";
+            }
+
+            updateChecklistProgress();
+        }
+
+        // Progress indicators updates
+        function updateChecklistProgress() {
+            let completedCount = 0;
+            const totalTasks = 10;
+
+            for (let id in taskStates) {
+                if (taskStates[id] === true) {
+                    completedCount++;
+                }
+            }
+
+            const percentage = Math.round((completedCount / totalTasks) * 100);
+
+            // Update Checklist Tab specific elements
+            const labelCount = document.getElementById('label-completed-count');
+            const labelPercentage = document.getElementById('label-completed-percentage');
+            if (labelCount) labelCount.innerText = completedCount;
+            if (labelPercentage) labelPercentage.innerText = `${percentage}%`;
+
+            // Update Standard Header Progress Text and Bar (Desktop)
+            const headerProgressText = document.getElementById('header-progress-text');
+            const headerProgressBar = document.getElementById('header-progress-bar');
+
+            if (headerProgressText) headerProgressText.innerText = `${percentage}%`;
+            if (headerProgressBar) {
+                headerProgressBar.style.width = `${percentage}%`;
+                headerProgressBar.classList.remove('bg-rose-500', 'bg-amber-500', 'bg-emerald-500');
+                if (percentage < 40) {
+                    headerProgressBar.classList.add('bg-rose-500');
+                } else if (percentage < 80) {
+                    headerProgressBar.classList.add('bg-amber-500');
+                } else {
+                    headerProgressBar.classList.add('bg-emerald-500');
+                }
+            }
+
+            // Update Global glowing progress bar under the header (Visible on all viewports, including mobile)
+            const globalProgressBar = document.getElementById('global-progress-bar');
+            if (globalProgressBar) {
+                globalProgressBar.style.width = `${percentage}%`;
+                globalProgressBar.classList.remove(
+                    'bg-rose-500', 'bg-amber-500', 'bg-emerald-500', 
+                    'shadow-[0_0_8px_rgba(244,63,94,0.5)]', 
+                    'shadow-[0_0_8px_rgba(245,158,11,0.5)]', 
+                    'shadow-[0_0_8px_rgba(16,185,129,0.5)]'
+                );
+                
+                if (percentage < 40) {
+                    globalProgressBar.classList.add('bg-rose-500', 'shadow-[0_0_8px_rgba(244,63,94,0.5)]');
+                } else if (percentage < 80) {
+                    globalProgressBar.classList.add('bg-amber-500', 'shadow-[0_0_8px_rgba(245,158,11,0.5)]');
+                } else {
+                    globalProgressBar.classList.add('bg-emerald-500', 'shadow-[0_0_8px_rgba(16,185,129,0.5)]');
+                }
+            }
+        }
+    </script>
+</body>
+</html>
